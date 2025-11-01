@@ -1,20 +1,28 @@
+// App.tsx
+
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+
+// Import the Context Providers
+import { AuthProvider } from './src/context/AuthContext';
+import { ExpenseProvider } from './src/context/ExpenseContext';
+
+// Import the Navigator component we will create next
+import AppNavigator from './src/navigation/AppNavigator';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    // Wrap the entire application with the necessary providers first.
+    // The ExpenseProvider is nested inside the AuthProvider.
+    <AuthProvider>
+      <ExpenseProvider>
+        {/* NavigationContainer must wrap the primary navigator. */}
+        <NavigationContainer>
+          <AppNavigator />
+          <StatusBar style="auto" />
+        </NavigationContainer>
+      </ExpenseProvider>
+    </AuthProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
